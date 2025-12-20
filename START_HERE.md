@@ -156,6 +156,64 @@ Start with Google Gemini - it's fast, cheap, and has a free tier.
 
 ---
 
+## 🔧 Recent Fixes Applied
+
+The following fixes were applied to `login.simple.spec.ts` to get it working:
+
+### 1. Added dotenv Configuration
+```typescript
+import * as dotenv from 'dotenv';
+dotenv.config();
+```
+This loads environment variables (like API keys) from the `.env` file.
+
+### 2. Installed Missing Dependency
+```bash
+npm install dotenv
+```
+Required to read `.env` file for API keys.
+
+### 3. Updated ChromeDriver Version
+```bash
+npm uninstall chromedriver && npm install --save-dev chromedriver@latest
+```
+Updated from v119 to v143 to match Chrome browser version (143.0.7499.169).
+
+### 4. Fixed WebDriver Setup
+Updated to use ES module syntax for adding chromedriver to PATH:
+```typescript
+const path = await import('path');
+const { fileURLToPath } = await import('url');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const chromedriverPath = path.join(__dirname, '..', 'node_modules', 'chromedriver', 'lib', 'chromedriver');
+process.env.PATH = chromedriverPath + path.delimiter + process.env.PATH;
+```
+
+### 5. Fixed findElement Calls
+Removed incorrect `driver` parameter:
+```typescript
+// ❌ Before (incorrect)
+const username = await autoheal.findElement(driver, 'user-name', 'Username input');
+
+// ✅ After (correct)
+const username = await autoheal.findElement('user-name', 'Username input');
+```
+
+### Running Both Test Files
+```bash
+# Run all tests (recommended)
+npm test
+
+# Run both login tests specifically
+npx mocha --require ts-node/register tests/login.simple.spec.ts tests/login.spec.ts --timeout 120000
+
+# Run with pattern matching
+npx mocha --require ts-node/register 'tests/login*.spec.ts' --timeout 120000
+```
+
+---
+
 ## 📞 Need Help?
 
 ### Quick Issues:
@@ -163,6 +221,7 @@ Start with Google Gemini - it's fast, cheap, and has a free tier.
 - **API error?** → Check API key in `.env` file
 - **No healing?** → Verify element description is descriptive
 - **No reports?** → Check `AutoHealHelper.generateReports()` is called
+- **ChromeDriver version mismatch?** → Run `npm install --save-dev chromedriver@latest`
 
 ### Detailed Help:
 - Read [Troubleshooting](README.md#-troubleshooting) in README

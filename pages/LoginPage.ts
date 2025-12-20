@@ -16,17 +16,17 @@ export class LoginPage {
 
   async getUsernameInput(): Promise<WebElement> {
     // AutoHeal auto-detects this as By.id('user-name')
-    return await this.autoHeal.findElement('user-name', 'Username input field');
+    return await this.autoHeal.findElement('#user-name', 'Username input field');
   }
 
   async getPasswordInput(): Promise<WebElement> {
     // AutoHeal auto-detects this as By.id('password')
-    return await this.autoHeal.findElement('password', 'Password input field');
+    return await this.autoHeal.findElement('passwordwrong', 'Password input field');
   }
 
   async getLoginButton(): Promise<WebElement> {
     // AutoHeal auto-detects this as By.id('login-button')
-    return await this.autoHeal.findElement('login-button', 'Login button');
+    return await this.autoHeal.findElement('Submit-button', 'Login button');
   }
 
   async login(username: string, password: string): Promise<void> {
